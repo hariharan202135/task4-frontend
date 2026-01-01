@@ -1,0 +1,30 @@
+<div style="text-align:center; margin-top:20px;">
+  <h2>User Management</h2>
+
+  <!-- 🔹 Add User Form -->
+  <input type="text" placeholder="Name" [(ngModel)]="name">
+  <input type="text" placeholder="Email" [(ngModel)]="email">
+  <input type="number" placeholder="Age" [(ngModel)]="age">
+  <button (click)="addUser()">Add User</button>
+</div>
+
+<br>
+
+<!-- 🔹 User Table -->
+<table border="1" align="center" cellpadding="10" style="border-collapse: collapse;">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Age</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let u of users">
+    <td>{{u.name}}</td>
+    <td>{{u.email}}</td>
+    <td>{{u.age}}</td>
+
+    <!-- important fix here 👇 -->
+    <td><button (click)="deleteUser(u._id!)">Delete</button></td>
+  </tr>
+</table>
